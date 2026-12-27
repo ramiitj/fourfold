@@ -1,0 +1,155 @@
+{
+ "node": "v22.24.0",
+ "passed": 21,
+ "total": 21,
+ "vectors": [
+  {
+   "name": "terms",
+   "check": "entry",
+   "expect": true,
+   "pass": true
+  },
+  {
+   "name": "mandate",
+   "check": "entry",
+   "expect": true,
+   "pass": true
+  },
+  {
+   "name": "action",
+   "check": "entry",
+   "expect": true,
+   "pass": true
+  },
+  {
+   "name": "ticket",
+   "check": "entry",
+   "expect": true,
+   "pass": true
+  },
+  {
+   "name": "response",
+   "check": "entry",
+   "expect": true,
+   "pass": true
+  },
+  {
+   "name": "outcome",
+   "check": "entry",
+   "expect": true,
+   "pass": true
+  },
+  {
+   "name": "ticket with only the fields a producer sees",
+   "check": "entry",
+   "expect": true,
+   "pass": true
+  },
+  {
+   "name": "action with one bit of the signature changed",
+   "check": "entry",
+   "expect": false,
+   "pass": true
+  },
+  {
+   "name": "response with another entry's opening",
+   "check": "entry",
+   "expect": false,
+   "pass": true
+  },
+  {
+   "name": "terms signed with a key the origin never published",
+   "check": "entry",
+   "expect": false,
+   "pass": true
+  },
+  {
+   "name": "action is in the log",
+   "check": "logged",
+   "expect": true,
+   "pass": true
+  },
+  {
+   "name": "ticket is in the log",
+   "check": "logged",
+   "expect": true,
+   "pass": true
+  },
+  {
+   "name": "response is in the log",
+   "check": "logged",
+   "expect": true,
+   "pass": true
+  },
+  {
+   "name": "outcome is in the log",
+   "check": "logged",
+   "expect": true,
+   "pass": true
+  },
+  {
+   "name": "receipt for a different entry",
+   "check": "logged",
+   "expect": false,
+   "pass": true
+  },
+  {
+   "name": "only one co-signature",
+   "check": "logged",
+   "expect": false,
+   "pass": true
+  },
+  {
+   "name": "the same co-signature twice",
+   "check": "logged",
+   "expect": false,
+   "pass": true
+  },
+  {
+   "name": "18,500 is inside",
+   "check": "verdict",
+   "expect": {
+    "mandate": "within",
+    "terms": "within",
+    "reasons": []
+   },
+   "pass": true
+  },
+  {
+   "name": "40,000 more needs a yes",
+   "check": "verdict",
+   "expect": {
+    "mandate": "outside",
+    "terms": "within",
+    "reasons": [
+     "needed a yes first"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "name": "40,000 more with a yes",
+   "check": "verdict",
+   "expect": {
+    "mandate": "within",
+    "terms": "within",
+    "reasons": []
+   },
+   "pass": true
+  },
+  {
+   "name": "training was never offered",
+   "check": "verdict",
+   "expect": {
+    "mandate": "outside",
+    "terms": "outside",
+    "reasons": [
+     "purpose not allowed",
+     "needed a yes first",
+     "use not offered"
+    ]
+   },
+   "pass": true
+  }
+ ]
+}

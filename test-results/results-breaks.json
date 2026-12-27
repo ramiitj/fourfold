@@ -1,0 +1,243 @@
+{
+ "caught": 38,
+ "total": 38,
+ "rows": [
+  {
+   "removed": "signature check",
+   "caught_by": [
+    "AT-03",
+    "AT-04"
+   ]
+  },
+  {
+   "removed": "replay check",
+   "caught_by": [
+    "AT-02"
+   ]
+  },
+  {
+   "removed": "time window",
+   "caught_by": [
+    "FF-03"
+   ]
+  },
+  {
+   "removed": "one action per exchange",
+   "caught_by": [
+    "FF-01"
+   ]
+  },
+  {
+   "removed": "operator must match mandate",
+   "caught_by": [
+    "AT-06"
+   ]
+  },
+  {
+   "removed": "yes is used once",
+   "caught_by": [
+    "FF-17"
+   ]
+  },
+  {
+   "removed": "refusal frees budget",
+   "caught_by": [
+    "FF-08",
+    "PR-02"
+   ]
+  },
+  {
+   "removed": "refund cap",
+   "caught_by": [
+    "FF-08"
+   ]
+  },
+  {
+   "removed": "named carriers only",
+   "caught_by": [
+    "FF-10"
+   ]
+  },
+  {
+   "removed": "producer must match",
+   "caught_by": [
+    "AT-06"
+   ]
+  },
+  {
+   "removed": "amount comparison",
+   "caught_by": [
+    "FF-09"
+   ]
+  },
+  {
+   "removed": "request comparison",
+   "caught_by": [
+    "FF-09"
+   ]
+  },
+  {
+   "removed": "independent attester",
+   "caught_by": [
+    "FF-12"
+   ]
+  },
+  {
+   "removed": "outage note",
+   "caught_by": [
+    "FF-03"
+   ]
+  },
+  {
+   "removed": "retired key",
+   "caught_by": [
+    "AT-03"
+   ]
+  },
+  {
+   "removed": "signer of a revocation",
+   "caught_by": [
+    "FF-14"
+   ]
+  },
+  {
+   "removed": "consistency before co-signing",
+   "caught_by": [
+    "AT-05"
+   ]
+  },
+  {
+   "removed": "two different co-signers",
+   "caught_by": [
+    "FF-07"
+   ]
+  },
+  {
+   "removed": "the limit",
+   "caught_by": [
+    "FF-04"
+   ]
+  },
+  {
+   "removed": "ask first",
+   "caught_by": [
+    "UC-02",
+    "FF-03",
+    "FF-04",
+    "FF-05",
+    "FF-17",
+    "FF-18"
+   ]
+  },
+  {
+   "removed": "revocation",
+   "caught_by": [
+    "FF-14"
+   ]
+  },
+  {
+   "removed": "data categories",
+   "caught_by": [
+    "UC-10",
+    "FF-18"
+   ]
+  },
+  {
+   "removed": "amount type",
+   "caught_by": [
+    "AT-09"
+   ]
+  },
+  {
+   "removed": "units",
+   "caught_by": [
+    "AT-08"
+   ]
+  },
+  {
+   "removed": "use must be offered",
+   "caught_by": [
+    "UC-04"
+   ]
+  },
+  {
+   "removed": "mandate expiry",
+   "caught_by": [
+    "FF-18"
+   ]
+  },
+  {
+   "removed": "terms expiry",
+   "caught_by": [
+    "UC-07"
+   ]
+  },
+  {
+   "removed": "allowed classes",
+   "caught_by": [
+    "FF-18"
+   ]
+  },
+  {
+   "removed": "allowed producers",
+   "caught_by": [
+    "FF-18"
+   ]
+  },
+  {
+   "removed": "allowed purposes",
+   "caught_by": [
+    "FF-18"
+   ]
+  },
+  {
+   "removed": "mandate currency",
+   "caught_by": [
+    "FF-18",
+    "AT-09"
+   ]
+  },
+  {
+   "removed": "terms match producer",
+   "caught_by": [
+    "AT-07"
+   ]
+  },
+  {
+   "removed": "terms match artefact",
+   "caught_by": [
+    "AT-07"
+   ]
+  },
+  {
+   "removed": "price",
+   "caught_by": [
+    "AT-08"
+   ]
+  },
+  {
+   "removed": "opening matches commitment",
+   "caught_by": [
+    "FF-11"
+   ]
+  },
+  {
+   "removed": "ticket belongs to action",
+   "caught_by": [
+    "AT-12"
+   ]
+  },
+  {
+   "removed": "ticket used once",
+   "caught_by": [
+    "AT-02"
+   ]
+  },
+  {
+   "removed": "passkey user check",
+   "caught_by": [
+    "FF-13"
+   ]
+  }
+ ]
+}

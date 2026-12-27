@@ -1,0 +1,351 @@
+{
+ "draft": "0.1",
+ "python": "3.13.18",
+ "passed": 49,
+ "total": 49,
+ "tests": [
+  {
+   "id": "UC-01",
+   "group": "Use cases",
+   "title": "A person buys an illustration from its maker",
+   "pass": true,
+   "result": "within, accepted, settled; file matches the offer"
+  },
+  {
+   "id": "UC-02",
+   "group": "Use cases",
+   "title": "A person's agent books a flight, and asks before going over",
+   "pass": true,
+   "result": "without a yes: refused (needed a yes first); with a yes: accepted and settled"
+  },
+  {
+   "id": "UC-03",
+   "group": "Use cases",
+   "title": "An agent with no human owner buys weather data",
+   "pass": true,
+   "result": "accepted; the host https://wallet.example answers for it"
+  },
+  {
+   "id": "UC-04",
+   "group": "Use cases",
+   "title": "A news site allows quoting but not training",
+   "pass": true,
+   "result": "quote: accepted; train: refused, use not offered"
+  },
+  {
+   "id": "UC-05",
+   "group": "Use cases",
+   "title": "A lab licenses a dataset for training",
+   "pass": true,
+   "result": "training use bought on the maker's terms"
+  },
+  {
+   "id": "UC-06",
+   "group": "Use cases",
+   "title": "A consumer remixes a song and becomes a producer",
+   "pass": true,
+   "result": "the remix's terms point to the original and to the licence that allowed it"
+  },
+  {
+   "id": "UC-07",
+   "group": "Use cases",
+   "title": "A person is the producer: their own location data",
+   "pass": true,
+   "result": "delivery: accepted; advertising: refused; after a day: refused"
+  },
+  {
+   "id": "UC-08",
+   "group": "Use cases",
+   "title": "One agent hires another to review code",
+   "pass": true,
+   "result": "hired, delivered, settled"
+  },
+  {
+   "id": "UC-09",
+   "group": "Use cases",
+   "title": "A coding agent installs a package, and it is not the one published",
+   "pass": true,
+   "result": "swap found from the two digests; points to the producer"
+  },
+  {
+   "id": "UC-10",
+   "group": "Use cases",
+   "title": "A free public form: only the data the person allowed",
+   "pass": true,
+   "result": "name and address: accepted; health: refused. No terms and no money needed"
+  },
+  {
+   "id": "FF-01",
+   "group": "Core rules",
+   "title": "Four entries share one exchange and all are accepted",
+   "pass": true,
+   "result": "one exchange id on all four; second action on it rejected: exchange already has an action"
+  },
+  {
+   "id": "FF-02",
+   "group": "Core rules",
+   "title": "People, carriers and adjudicators all have verifiable keys",
+   "pass": true,
+   "result": "accepted entry types: A D K M O P R T W"
+  },
+  {
+   "id": "FF-03",
+   "group": "Core rules",
+   "title": "Late filing works for three hours, not for two days, and needs the producer's note",
+   "pass": true,
+   "result": "after 3 h: filed, marked late and outside; after 2 days: rejected"
+  },
+  {
+   "id": "FF-04",
+   "group": "Core rules",
+   "title": "A yes lifts the ask-first line, never the limit",
+   "pass": true,
+   "result": "48,000 no yes: outside; 48,000 with yes: within; 70,000 with yes: outside"
+  },
+  {
+   "id": "FF-05",
+   "group": "Core rules",
+   "title": "Two small purchases cannot slip past the line together",
+   "pass": true,
+   "result": "first within (12,000 used); second outside"
+  },
+  {
+   "id": "FF-06",
+   "group": "Core rules",
+   "title": "The producer never learns the mandate, the budget or the reasons",
+   "pass": true,
+   "result": "two producers, same mandate: nothing in what they hold links the two"
+  },
+  {
+   "id": "FF-07",
+   "group": "Core rules",
+   "title": "A ticket comes at once; the co-signed receipt follows",
+   "pass": true,
+   "result": "gate opened on the ticket; receipt verified 9 min later; one co-signature, or one used twice, is not enough"
+  },
+  {
+   "id": "FF-08",
+   "group": "Core rules",
+   "title": "A refusal, a failure, a refund and a silence all give the budget back",
+   "pass": true,
+   "result": "budget back to 0 in all four; a refund above what was paid is rejected"
+  },
+  {
+   "id": "FF-09",
+   "group": "Core rules",
+   "title": "Amounts are compared across the action, the response and the outcome",
+   "pass": true,
+   "result": "asked 500, accepted 700, settled 900: every step flagged"
+  },
+  {
+   "id": "FF-10",
+   "group": "Core rules",
+   "title": "Only a carrier the producer named can report an outcome",
+   "pass": true,
+   "result": "agent's fake 'failed' rejected (signer is not a carrier the producer named); budget unchanged"
+  },
+  {
+   "id": "FF-11",
+   "group": "Core rules",
+   "title": "The full policy must be shown, unaltered",
+   "pass": true,
+   "result": "field 'policy' does not match its commitment"
+  },
+  {
+   "id": "FF-12",
+   "group": "Core rules",
+   "title": "A mandate key vouched for only by the agent's own operator stays 'asserted'",
+   "pass": true,
+   "result": "operator's own word: asserted, refused; independent passkey check: attested, accepted"
+  },
+  {
+   "id": "FF-13",
+   "group": "Core rules",
+   "title": "A passkey approval is tied to one mandate, one screen and a verified person",
+   "pass": true,
+   "result": "valid approval passes; five altered ones fail"
+  },
+  {
+   "id": "FF-14",
+   "group": "Core rules",
+   "title": "Revoking a mandate stops the next action",
+   "pass": true,
+   "result": "before: within; after: outside, refused; the operator cannot revoke for the person"
+  },
+  {
+   "id": "FF-15",
+   "group": "Core rules",
+   "title": "An agent that skips the witness is reported by the producer",
+   "pass": true,
+   "result": "logged as 'action not registered' against https://agent.example"
+  },
+  {
+   "id": "FF-16",
+   "group": "Core rules",
+   "title": "Every entry is a valid SCITT signed statement",
+   "pass": true,
+   "result": "13 entries: COSE_Sign1, kid, issuer and subject in the protected header, empty unprotected header"
+  },
+  {
+   "id": "FF-17",
+   "group": "Core rules",
+   "title": "A yes for one purchase cannot be used for another",
+   "pass": true,
+   "result": "same yes at a higher price: outside; for the real one: within; used twice: outside"
+  },
+  {
+   "id": "FF-18",
+   "group": "Core rules",
+   "title": "Every rule in a mandate is enforced on its own",
+   "pass": true,
+   "result": "class, producer, purpose, data, currency, ask-first and expiry: each stops an action by itself"
+  },
+  {
+   "id": "AT-01",
+   "group": "Attacks",
+   "title": "Change any single byte of a signed entry",
+   "pass": true,
+   "result": "1614 altered entries, 0 accepted"
+  },
+  {
+   "id": "AT-02",
+   "group": "Attacks",
+   "title": "Replay an entry",
+   "pass": true,
+   "result": "action, terms, outcome and ticket: each works once"
+  },
+  {
+   "id": "AT-03",
+   "group": "Attacks",
+   "title": "Use a key its origin never published, or has retired",
+   "pass": true,
+   "result": "key not published by its origin; key retired"
+  },
+  {
+   "id": "AT-04",
+   "group": "Attacks",
+   "title": "Delete a key to disown an old answer",
+   "pass": true,
+   "result": "the logged key sighting still proves who signed"
+  },
+  {
+   "id": "AT-05",
+   "group": "Attacks",
+   "title": "Show two people two different logs",
+   "pass": true,
+   "result": "co-signer refuses: cosigner-a: log is not consistent with the last checkpoint"
+  },
+  {
+   "id": "AT-06",
+   "group": "Attacks",
+   "title": "Sign as someone else: another agent, another producer",
+   "pass": true,
+   "result": "signer is not the one the mandate names; signer is not the producer"
+  },
+  {
+   "id": "AT-07",
+   "group": "Attacks",
+   "title": "Offer another producer's work, or act on the wrong terms",
+   "pass": true,
+   "result": "both marked outside the terms"
+  },
+  {
+   "id": "AT-08",
+   "group": "Attacks",
+   "title": "Pay less than the price, or order zero units",
+   "pass": true,
+   "result": "1 instead of 1,000: refused; zero units for nothing: refused"
+  },
+  {
+   "id": "AT-09",
+   "group": "Attacks",
+   "title": "Negative, fractional or foreign amounts",
+   "pass": true,
+   "result": "all outside; budget untouched"
+  },
+  {
+   "id": "AT-10",
+   "group": "Attacks",
+   "title": "An agent no one answers for tries to commit money",
+   "pass": true,
+   "result": "refused: autonomous not accepted; no one answerable; refused: no one answerable; accepted (only when the producer opts in)"
+  },
+  {
+   "id": "AT-11",
+   "group": "Attacks",
+   "title": "Alter the agent's web request after it is signed",
+   "pass": true,
+   "result": "original passes; altered body, path, method, host, agent, or an expired one: all fail"
+  },
+  {
+   "id": "AT-12",
+   "group": "Attacks",
+   "title": "A stranger's ticket, or a ticket for another action",
+   "pass": true,
+   "result": "both refused"
+  },
+  {
+   "id": "PR-01",
+   "group": "Properties",
+   "title": "Inclusion and consistency proofs, every log size to 64",
+   "pass": true,
+   "result": "2,080 inclusion and 2,080 consistency proofs hold; 4,160 false ones fail"
+  },
+  {
+   "id": "PR-02",
+   "group": "Properties",
+   "title": "The budget matches a separate count over 3,000 random steps",
+   "pass": true,
+   "result": "3,000 steps, 0 differences, never over the limit; 1,665 actions correctly stopped"
+  },
+  {
+   "id": "PR-03",
+   "group": "Properties",
+   "title": "Deleting the details leaves the log intact",
+   "pass": true,
+   "result": "receipt still verifies; the amount cannot be guessed from its hash without the salt"
+  },
+  {
+   "id": "KA-01",
+   "group": "Outside answers",
+   "title": "COSE working group example eddsa-sig-01",
+   "pass": true,
+   "result": "our COSE code verifies the group's published signature"
+  },
+  {
+   "id": "KA-02",
+   "group": "Outside answers",
+   "title": "RFC 9421 example B.2.6 (Ed25519)",
+   "pass": true,
+   "result": "the RFC's published signature verifies"
+  },
+  {
+   "id": "KA-03",
+   "group": "Outside answers",
+   "title": "RFC 8037 key thumbprint",
+   "pass": true,
+   "result": "matches Appendix A.3"
+  },
+  {
+   "id": "KA-04",
+   "group": "Outside answers",
+   "title": "Certificate Transparency test tree (8 leaves)",
+   "pass": true,
+   "result": "root hash matches the one Certificate Transparency code is tested with"
+  },
+  {
+   "id": "NT-01",
+   "group": "Over HTTP",
+   "title": "A whole exchange against a live witness server",
+   "pass": true,
+   "result": "202, 204 while waiting, 200 with a valid receipt; bad input 400, unknown 404, outage 503"
+  },
+  {
+   "id": "NT-02",
+   "group": "Over HTTP",
+   "title": "Time to a ticket",
+   "pass": true,
+   "result": "median 0.3 ms, 95th percentile 0.4 ms in one process, network excluded"
+  }
+ ]
+}
