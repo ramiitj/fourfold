@@ -5,6 +5,9 @@ version: "0.1"
 date-released: 2026-12-27
 type: software
 license: Apache-2.0
+doi: 10.5281/zenodo.25692548
+repository-code: https://github.com/ramiitj/fourfold
+url: https://datatracker.ietf.org/doc/draft-ganuthula-fourfold/
 authors:
   - family-names: Ganuthula
     given-names: Venkat Ram Reddy

@@ -19,6 +19,11 @@ Someone makes a digital thing. Someone else uses it: a person, an AI agent worki
 - [How to run the code](CODE.md)
 - [Test results](test-results/results.md): 49 of 49 tests pass, and a second program in another language agrees on all 21 fixed cases. No outside party has reviewed it yet.
 
+## Where it is published
+
+- IETF Internet-Draft: [draft-ganuthula-fourfold](https://datatracker.ietf.org/doc/draft-ganuthula-fourfold/). An individual submission. It is not endorsed by the IETF.
+- Zenodo: [10.5281/zenodo.25692548](https://doi.org/10.5281/zenodo.25692548)
+
 ## Comment
 
 Open an issue. Attacks, missing use cases and corrections to the related work are the most useful.
