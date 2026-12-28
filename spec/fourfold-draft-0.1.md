@@ -365,7 +365,7 @@ Most of the parts are not new. These are the closest works we found on 27 Decemb
 
 What we have not found elsewhere is the combination: a neutral witness that checks every action against both the consumer's mandate and the producer's terms as it happens, and keeps one budget across all producers.
 
-**Patents.** We have not done a patent search. A web search turned up three United States patents about AI agents licensing digital content (12,587,490, 12,592,897 and 12,621,253), and the SCITT working group page lists intellectual property disclosures on some related drafts. Anyone planning to build on this should get legal advice.
+**Patents.** We have not done a patent search. A web search turned up three United States patents assigned to Citibank. One (12,587,490) covers AI agents checking requests to use digital content against stored policies. The other two (12,592,897 and 12,621,253) cover managing AI agents' resources. The SCITT working group page lists intellectual property disclosures on some related drafts. Anyone planning to build on this should get legal advice.
 
 ## 19. Open questions
 
