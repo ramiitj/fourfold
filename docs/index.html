@@ -36,7 +36,7 @@ nav .btn{color:var(--bg);font-weight:700;min-height:44px;padding:0 18px}@media(m
 .hero{padding-top:clamp(24px,4vw,52px)!important}.hero h1{font-size:clamp(38px,6.2vw,72px);max-width:15ch}.hero p{font-size:clamp(18px,2vw,21px);margin:18px 0 30px;max-width:54ch}
 video{width:100%;aspect-ratio:16/9;display:block;background:#fff;border-radius:12px;border:1px solid var(--rule)}
 </style>
-<nav aria-label="Main"><div class="wrap"><a class="logo" href="#top"><img src="mark.svg" alt="">Fourfold</a><a class="t" href="#players">Players</a><a class="t" href="#examples">Examples</a><a class="t" href="#limits">Limits</a><a class="btn" href="#documentation">Documentation</a></div></nav>
+<nav aria-label="Main"><div class="wrap"><a class="logo" href="#top"><img src="mark.svg" alt="">Fourfold</a><a class="t" href="#players">Players</a><a class="t" href="#examples">Examples</a><a class="t" href="#demo">Demo</a><a class="t" href="#limits">Limits</a><a class="btn" href="#documentation">Documentation</a></div></nav>
 <main>
 <section class="wrap hero">
 <h1>One record both sides can check</h1>
@@ -81,6 +81,28 @@ video{width:100%;aspect-ratio:16/9;display:block;background:#fff;border-radius:1
 </section>
 
 <style>
+#demo video{margin:26px 0 22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);border-radius:14px;overflow:hidden;color:#fff}.stats div{padding:clamp(16px,2.4vw,28px)}.stats b{display:block;font-weight:800;font-size:clamp(24px,4.6vw,48px);line-height:1;white-space:nowrap}.stats span{display:block;margin-top:8px;font-size:clamp(14px,1.5vw,17px);line-height:1.3}
+.tried{list-style:none;margin:30px 0 0;padding:0}.tried li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 90px;gap:4px 16px;padding:14px 0;border-top:1px solid var(--rule)}.tried b:last-child{text-align:right}#demo .plain-note{color:var(--soft);font-size:16px;margin-top:20px}
+@media(max-width:680px){.tried li{grid-template-columns:minmax(0,1fr) auto}.tried span{grid-column:1/3;grid-row:2}}
+</style>
+<section class="wrap" id="demo">
+<h2>Tested on a real website</h2>
+<p>NatureGram lets AI companies search and cite its pages, but not train on them. On 28 December 2026 we ran seven tests with an agent program, using its live pages and rules.</p>
+<video controls preload="metadata" playsinline poster="demo-poster.jpg"><source src="naturegram-demo.mp4" type="video/mp4"><track kind="captions" src="demo-captions.vtt" srclang="en" label="English"></video>
+<div class="stats"><div style="background:#c93a1f"><b>7 of 7</b><span>tests gave the right answer</span></div><div style="background:#2f5bea"><b>18 of 18</b><span>signed records passed a separate check</span></div><div style="background:#ffc42e;color:#16161d"><b>1–7 ms</b><span>for the witness to answer, all on one computer</span></div></div>
+<ul class="tried">
+<li><b>Read the page and cite it</b><span>Inside the site’s rules and the owner’s limits</span><b>Allowed</b></li>
+<li><b>Train an AI model on it</b><span>The site doesn’t allow training</span><b>Refused</b></li>
+<li><b>Give away its owner’s location</b><span>The owner never allowed that</span><b>Refused</b></li>
+<li><b>Skip the witness</b><span>No ticket, no page</span><b>Refused</b></li>
+<li><b>Use an old ticket again</b><span>Each ticket works once</span><b>Refused</b></li>
+<li><b>Carry on after the owner cancels</b><span>The owner’s permission had ended</span><b>Refused</b></li>
+<li><b>Change the record afterwards</b><span>The copy no longer matched the log</span><b>Caught</b></li>
+</ul>
+<p class="plain-note">The agent followed a script; no AI model chose what to ask. The gate ran on our test computer and is not installed on NatureGram. We ran the witness ourselves, and NatureGram belongs to Fourfold’s authors, so this is a first test and not independent proof. Home page photo in the film by ptwo, CC BY 2.0.</p>
+</section>
+
+<style>
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}@media(max-width:820px){.cols{grid-template-columns:1fr}}
 .cols h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:18px}.cols ul{margin:0;padding:0;list-style:none}.cols li{padding:13px 0;border-top:1px solid var(--rule);font-size:18px}
 </style>
@@ -112,11 +134,11 @@ footer{padding:44px 0 60px}footer .wrap{display:grid;gap:8px}
 <section class="docs" id="documentation"><div class="wrap">
 <div><h2>Documentation</h2>
 <p>Draft 0.1 is open for comment. It is not a finished standard. It has:</p>
-<ul><li>the full specification, as a PDF and as text</li><li>working code you can run</li><li>every test and its result</li></ul>
+<ul><li>the full specification, as a PDF and as text</li><li>working code you can run</li><li>every test and its result</li><li>the live demo: the film, the full log, the signed records and the code</li></ul>
 <p>49 of 49 tests pass. A second program, in another language, agrees on all 21 fixed test cases. No outside party has reviewed it yet.</p></div>
 <div>
-<h3>Read it now</h3><div class="row"><a class="btn" href="specification.html">Read the specification</a><a class="btn" href="fourfold-specification-0.1.pdf">Download the PDF</a><a class="btn" href="https://github.com/ramiitj/fourfold">Get the code</a></div>
-<h3 style="margin-top:32px">See it tested</h3><p style="margin:10px 0 16px">An AI agent program asks to use a real website, thenaturegram.com. We ran this ourselves, so it is not independent proof.</p><div class="row"><a class="btn" href="live-test/">Watch the live test</a></div>
+<h3>Read or download</h3><div class="row"><a class="btn" href="specification.html">Read the specification</a><a class="btn" href="fourfold-documentation-0.1.zip">Download everything (9 MB)</a></div><p style="margin-top:14px"><a href="fourfold-specification-0.1.pdf">Specification only, PDF</a> or <a href="https://github.com/ramiitj/fourfold">the code on GitHub</a></p>
+<h3 style="margin-top:32px">The full demo log</h3><p style="margin:10px 0 16px">Every event of the live demo, start to finish.</p><div class="row"><a class="btn" href="live-test/">Open the log</a></div>
 </div>
 </div></section>
 </main>
