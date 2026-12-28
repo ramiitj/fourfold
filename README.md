@@ -28,7 +28,7 @@ Someone makes a digital thing. Someone else uses it: a person, an AI agent worki
 ## Where it is published
 
 - IETF Internet-Draft: [draft-ganuthula-fourfold](https://datatracker.ietf.org/doc/draft-ganuthula-fourfold/). An individual submission. It is not endorsed by the IETF.
-- Zenodo: [10.5281/zenodo.25692548](https://doi.org/10.5281/zenodo.25692548)
+- Zenodo: [10.5281/zenodo.25692547](https://doi.org/10.5281/zenodo.25692547)
 
 ## Comment
 
