@@ -17,7 +17,7 @@ Someone makes a digital thing. Someone else uses it: a person, an AI agent worki
 
 - [Website](https://ramiitj.github.io/fourfold/)
 - [Introduction](https://youtu.be/QUYuNG2s25A), 1 min 41 s
-- [First live test](demo/naturegram), on a real website, thenaturegram.com: a film, the full log, the signed records and the code. Seven tests, all right. We ran it ourselves, so it is not independent proof.
+- [First live test](demo/naturegram), on a real website, thenaturegram.com: a film, the full log, the signed records and the code. Seven tests, all right. Also [on YouTube](https://youtu.be/z9JWTCiCaOI). We ran it ourselves, so it is not independent proof.
 
 ## Read and run
 
