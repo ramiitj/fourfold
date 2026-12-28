@@ -13,6 +13,11 @@ Someone makes a digital thing. Someone else uses it: a person, an AI agent worki
 | Carrier | Completes the exchange: the money, the file or the parcel |
 | Witness | Belongs to none of them. Checks each step and logs a fingerprint of it |
 
+## See it
+
+- [Introduction](https://youtu.be/QUYuNG2s25A), 1 min 41 s
+- [First live test](demo/naturegram), on a real website, thenaturegram.com: a film, the full log, the signed records and the code. Seven tests, all right. We ran it ourselves, so it is not independent proof.
+
 ## Read and run
 
 - [Specification](spec/fourfold-draft-0.1.md) ([PDF](spec/Fourfold-specification-0.1.pdf))

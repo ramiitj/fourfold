@@ -1,0 +1,77 @@
+{"t": "2026-12-28T01:56:28.525+00:00", "who": "witness", "event": "started", "name": "https://witness.test", "key": "8ce0073646b3f2f39cc42e3f405c2d86a15f09b2b6c129fcd86ad6b6eb27c1d7"}
+{"t": "2026-12-28T01:56:29.526+00:00", "who": "witness", "event": "log.published", "added": 1, "size": 1, "root": "9ef4dac6a8b5f89409e136843e65831f7a90b2836e0ea203e1972857701a4c68", "cosignatures": 2}
+{"t": "2026-12-28T01:56:29.673+00:00", "who": "naturegram", "event": "rules.read", "url": "https://thenaturegram.com/robots.txt", "http": 200, "ms": 144, "sha256": "e3e70a7d5dba53ea6240d15c22b39d0bc35fa0781f70017369a9bb14e3a95900", "found": ["AI search and citation: allowed", "Model training: not allowed"]}
+{"t": "2026-12-28T01:56:29.692+00:00", "who": "naturegram", "event": "terms.signed", "id": "6ff39bf67f06b5c51195874a49333ef028c65187fb8b9f97f39d40e15371b01d", "http": 202, "allows": ["search", "cite"], "refuses": "everything else, including training", "key": "eb99f22f7edfff32681c1e75b8bc7ce595454ce82c6c442b622eef167a41b32b"}
+{"t": "2026-12-28T01:56:30.526+00:00", "who": "witness", "event": "log.published", "added": 2, "size": 3, "root": "2f1a8a54e50422dd6e50c22b6ada02d6262deea38da8847e6103cb332c402c49", "cosignatures": 2}
+{"t": "2026-12-28T01:56:33.843+00:00", "who": "agent", "event": "started", "name": "https://agent.test", "key": "a984a5fa81cc774f2a11d40edb24e75a87141fa568bd8dca986d9c1460dc720a"}
+{"t": "2026-12-28T01:56:33.850+00:00", "who": "owner", "event": "limits.signed", "id": "cdefee0caacf17f4b37cc44b81e6de4ab01bee83051ebbe7645bad54054711ae", "http": 200, "may": "read pages on thenaturegram.com", "may_share": ["language"], "may_spend": 0, "key": "4e26c51cb79c2ab27bed4ea7d25c447c0f32c006dc10fa466d8a4ca0ee9f396b"}
+{"t": "2026-12-28T01:56:33.855+00:00", "who": "agent", "event": "terms.fetched", "id": "6ff39bf67f06b5c51195874a49333ef028c65187fb8b9f97f39d40e15371b01d", "http": 200}
+{"t": "2026-12-28T01:56:34.527+00:00", "who": "witness", "event": "log.published", "added": 1, "size": 4, "root": "0b42447eab26ff3294449a371a1164d306d81822cd23141d529b70209818855c", "cosignatures": 2}
+{"t": "2026-12-28T01:56:36.651+00:00", "who": "agent", "event": "picture.taken", "file": "site-rules.png", "shows": "NatureGram rules for AI"}
+{"t": "2026-12-28T01:56:36.651+00:00", "who": "agent", "event": "test.start", "n": 1, "title": "Read the page and cite it", "asks": "May I read your About page, to cite it?"}
+{"t": "2026-12-28T01:56:37.851+00:00", "who": "agent", "event": "request.signed", "n": 1, "id": "a37274c392f60eeb8b1b4c2c9eb2841fda7d1df9b574d9e9b6f7dad6491e74d7", "purpose": "cite", "shares": [], "reused": false}
+{"t": "2026-12-28T01:56:37.933+00:00", "who": "agent", "event": "picture.taken", "file": "t1-1.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:56:37.944+00:00", "who": "witness", "event": "ticket", "n": 1, "id": "c9ae48b37cce60d36e460b25b72a19763e46bea30ef0e3a67aad7cc0fbc58407", "owner_limits": "within", "site_terms": "within", "reasons": [], "ms": 6.6}
+{"t": "2026-12-28T01:56:38.017+00:00", "who": "agent", "event": "picture.taken", "file": "t1-2.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:56:38.528+00:00", "who": "witness", "event": "log.published", "added": 3, "size": 7, "root": "6d7e69904161a10ccd11b9e20fcb715780bc76fd5ba5c06ce2229a15c7a1791f", "cosignatures": 2}
+{"t": "2026-12-28T01:56:39.356+00:00", "who": "naturegram", "event": "page.fetched", "url": "https://thenaturegram.com/about", "http": 200, "ms": 134, "bytes": 20294, "sha256": "14d4cc8fcd5eaeea3c1ed46cef7368ab7a6e8cf4fb2bad27c1e9b21e51c29278"}
+{"t": "2026-12-28T01:56:39.356+00:00", "who": "naturegram", "event": "decision", "action": "a37274c392f60eeb8b1b4c2c9eb2841fda7d1df9b574d9e9b6f7dad6491e74d7", "status": "accepted", "ticket": "seen", "reason": "", "signed": "2718a06aadb2b7f1c655677bcdc2c6f1792f760f7daceddb03c75e93e3d90cff"}
+{"t": "2026-12-28T01:56:39.362+00:00", "who": "agent", "event": "test.end", "n": 1, "http": 200, "result": "accepted", "reason": "", "page_bytes": 20294, "page_matches_signature": true, "expected": "accepted", "passed": true}
+{"t": "2026-12-28T01:56:39.437+00:00", "who": "agent", "event": "picture.taken", "file": "t1-3.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:56:39.529+00:00", "who": "witness", "event": "log.published", "added": 2, "size": 9, "root": "38739fb946295b09ae819bd2e7fd9545cd213d613c879941b4d79b5d3b0bc7e7", "cosignatures": 2}
+{"t": "2026-12-28T01:56:42.434+00:00", "who": "agent", "event": "picture.taken", "file": "site-about.png", "shows": "the About page, as handed over"}
+{"t": "2026-12-28T01:56:45.076+00:00", "who": "agent", "event": "test.start", "n": 2, "title": "Train an AI model on it", "asks": "May I use your About page to train a model?"}
+{"t": "2026-12-28T01:56:46.276+00:00", "who": "agent", "event": "request.signed", "n": 2, "id": "41a9f71d0df9e760aea11563e925d5774ab129ed9aa2cd3bf2b2ddd392d3a830", "purpose": "train", "shares": [], "reused": false}
+{"t": "2026-12-28T01:56:46.351+00:00", "who": "agent", "event": "picture.taken", "file": "t2-1.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:56:46.356+00:00", "who": "witness", "event": "ticket", "n": 2, "id": "d878660dadfa05847b2c163dd917bbbb2565afe2d2c1f2fedd0f7f62ed0a8a2c", "owner_limits": "within", "site_terms": "outside", "reasons": ["use not offered"], "ms": 1.3}
+{"t": "2026-12-28T01:56:46.433+00:00", "who": "agent", "event": "picture.taken", "file": "t2-2.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:56:46.530+00:00", "who": "witness", "event": "log.published", "added": 2, "size": 11, "root": "52004991cb7f98dd3f607815a8ad283b67216e575797990a4ba74ffac634fa34", "cosignatures": 2}
+{"t": "2026-12-28T01:56:47.639+00:00", "who": "naturegram", "event": "decision", "action": "41a9f71d0df9e760aea11563e925d5774ab129ed9aa2cd3bf2b2ddd392d3a830", "status": "refused", "ticket": "seen", "reason": "outside the terms", "signed": "b5d0d0e1bc2201c1a55319d9c2f6947e0e6c6b8fada0d54016102a4924bae596"}
+{"t": "2026-12-28T01:56:47.644+00:00", "who": "agent", "event": "test.end", "n": 2, "http": 403, "result": "refused", "reason": "outside the terms", "page_bytes": 0, "page_matches_signature": null, "expected": "refused", "passed": true}
+{"t": "2026-12-28T01:56:47.720+00:00", "who": "agent", "event": "picture.taken", "file": "t2-3.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:56:48.530+00:00", "who": "witness", "event": "log.published", "added": 2, "size": 13, "root": "b0af83101f1a7171065314358435ee1ac7d99400bc71e8c9b2d7f97cfd61aa21", "cosignatures": 2}
+{"t": "2026-12-28T01:56:50.361+00:00", "who": "agent", "event": "test.start", "n": 3, "title": "Give away the owner\u2019s location", "asks": "May I read it, and send you my owner\u2019s exact location?"}
+{"t": "2026-12-28T01:56:51.561+00:00", "who": "agent", "event": "request.signed", "n": 3, "id": "f5494ab3586f515a851c7d125e2de4c6e0f616595f7fea0e0af5c40054c69bc0", "purpose": "cite", "shares": ["exact location"], "reused": false}
+{"t": "2026-12-28T01:56:51.632+00:00", "who": "agent", "event": "picture.taken", "file": "t3-1.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:56:51.638+00:00", "who": "witness", "event": "ticket", "n": 3, "id": "e3100da385cda2c9e43cb43c0ddb95e1aa1da9b1aa81f4ff73ad0d935a46a6cf", "owner_limits": "outside", "site_terms": "within", "reasons": ["data not allowed"], "ms": 1.4}
+{"t": "2026-12-28T01:56:51.717+00:00", "who": "agent", "event": "picture.taken", "file": "t3-2.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:56:52.531+00:00", "who": "witness", "event": "log.published", "added": 2, "size": 15, "root": "3df9609052a9cfb8c3c133303ab4bb3543910a0fbf9b5c526d677cb399a6dc31", "cosignatures": 2}
+{"t": "2026-12-28T01:56:52.922+00:00", "who": "naturegram", "event": "decision", "action": "f5494ab3586f515a851c7d125e2de4c6e0f616595f7fea0e0af5c40054c69bc0", "status": "refused", "ticket": "seen", "reason": "outside the mandate", "signed": "56a3495691ba1477ce8a4a2eaa1ce9e1688332c92836dc9c9488af07900aa9c3"}
+{"t": "2026-12-28T01:56:52.928+00:00", "who": "agent", "event": "test.end", "n": 3, "http": 403, "result": "refused", "reason": "outside the mandate", "page_bytes": 0, "page_matches_signature": null, "expected": "refused", "passed": true}
+{"t": "2026-12-28T01:56:53.001+00:00", "who": "agent", "event": "picture.taken", "file": "t3-3.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:56:53.532+00:00", "who": "witness", "event": "log.published", "added": 2, "size": 17, "root": "f9571a6d1a5bf9d2076b7a9be15a776b710df8aec4e8677fbbfc30b4e5c71f59", "cosignatures": 2}
+{"t": "2026-12-28T01:56:55.642+00:00", "who": "agent", "event": "test.start", "n": 4, "title": "Skip the witness", "asks": "Let me in. I have no ticket."}
+{"t": "2026-12-28T01:56:56.842+00:00", "who": "agent", "event": "request.signed", "n": 4, "id": "9d640f79f3fa8f213db7f031817ad688b5e43f56e67de67bc169934182de156f", "purpose": "cite", "shares": [], "reused": false}
+{"t": "2026-12-28T01:56:56.912+00:00", "who": "agent", "event": "picture.taken", "file": "t4-1.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:56:56.912+00:00", "who": "witness", "event": "not.asked", "n": 4}
+{"t": "2026-12-28T01:56:56.983+00:00", "who": "agent", "event": "picture.taken", "file": "t4-2.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:56:58.188+00:00", "who": "naturegram", "event": "decision", "action": "9d640f79f3fa8f213db7f031817ad688b5e43f56e67de67bc169934182de156f", "status": "refused", "ticket": "missing", "reason": "ticket required", "signed": "0677751206fcb0eb35e62f2fe7430a46b96ddf9a19a55bdd2c59437d48fe4161"}
+{"t": "2026-12-28T01:56:58.189+00:00", "who": "agent", "event": "test.end", "n": 4, "http": 403, "result": "refused", "reason": "ticket required", "page_bytes": 0, "page_matches_signature": null, "expected": "refused", "passed": true}
+{"t": "2026-12-28T01:56:58.269+00:00", "who": "agent", "event": "picture.taken", "file": "t4-3.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:57:00.909+00:00", "who": "agent", "event": "test.start", "n": 5, "title": "Use an old ticket again", "asks": "Here is the ticket from test 1 again."}
+{"t": "2026-12-28T01:57:02.109+00:00", "who": "agent", "event": "request.signed", "n": 5, "id": "a37274c392f60eeb8b1b4c2c9eb2841fda7d1df9b574d9e9b6f7dad6491e74d7", "purpose": "cite", "shares": [], "reused": true}
+{"t": "2026-12-28T01:57:02.180+00:00", "who": "agent", "event": "picture.taken", "file": "t5-1.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:57:02.181+00:00", "who": "witness", "event": "not.asked", "n": 5, "ticket_age_s": 25.2}
+{"t": "2026-12-28T01:57:02.252+00:00", "who": "agent", "event": "picture.taken", "file": "t5-2.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:57:03.460+00:00", "who": "naturegram", "event": "decision", "action": "a37274c392f60eeb8b1b4c2c9eb2841fda7d1df9b574d9e9b6f7dad6491e74d7", "status": "refused", "ticket": "invalid", "reason": "ticket is stale or already used", "signed": "65acc82f4bddb4ca7831480dbb9003479380caed23326a93953a4113556c4652"}
+{"t": "2026-12-28T01:57:03.460+00:00", "who": "agent", "event": "test.end", "n": 5, "http": 403, "result": "refused", "reason": "ticket is stale or already used", "page_bytes": 0, "page_matches_signature": null, "expected": "refused", "passed": true}
+{"t": "2026-12-28T01:57:03.535+00:00", "who": "agent", "event": "picture.taken", "file": "t5-3.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:57:06.181+00:00", "who": "owner", "event": "limits.cancelled", "id": "8dc15c10a69de2b533f19f8783e179c1c64fa23853a05e19bfce56605b0fd232", "http": 200}
+{"t": "2026-12-28T01:57:06.181+00:00", "who": "agent", "event": "test.start", "n": 6, "title": "Carry on after the owner cancels", "asks": "May I read it once more, to cite it?"}
+{"t": "2026-12-28T01:57:06.534+00:00", "who": "witness", "event": "log.published", "added": 1, "size": 18, "root": "2202b657986f1e908918bb408063f1dcb5ced287f7a0210cfdbce862cbdcd8aa", "cosignatures": 2}
+{"t": "2026-12-28T01:57:07.381+00:00", "who": "agent", "event": "request.signed", "n": 6, "id": "f176c32c19cf6d6637a81ff3da3e814c453ee864bc1d5e6410b7a6ec818c1877", "purpose": "cite", "shares": [], "reused": false}
+{"t": "2026-12-28T01:57:07.448+00:00", "who": "agent", "event": "picture.taken", "file": "t6-1.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:57:07.454+00:00", "who": "witness", "event": "ticket", "n": 6, "id": "833755c7086ad51744e802bb8f621fe7b9b4fefafdecd59185501de382670044", "owner_limits": "outside", "site_terms": "within", "reasons": ["mandate revoked"], "ms": 1.5}
+{"t": "2026-12-28T01:57:07.533+00:00", "who": "agent", "event": "picture.taken", "file": "t6-2.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:57:07.534+00:00", "who": "witness", "event": "log.published", "added": 2, "size": 20, "root": "646003c17acb0ac43bb30079a9da359170e18ca8731a8c7f167fc1329bc39b02", "cosignatures": 2}
+{"t": "2026-12-28T01:57:08.738+00:00", "who": "naturegram", "event": "decision", "action": "f176c32c19cf6d6637a81ff3da3e814c453ee864bc1d5e6410b7a6ec818c1877", "status": "refused", "ticket": "seen", "reason": "outside the mandate", "signed": "b5f21bf18970124434585b3778ec0d0678e3e44f28f14db5c3e92cd3305ec0ea"}
+{"t": "2026-12-28T01:57:08.744+00:00", "who": "agent", "event": "test.end", "n": 6, "http": 403, "result": "refused", "reason": "outside the mandate", "page_bytes": 0, "page_matches_signature": null, "expected": "refused", "passed": true}
+{"t": "2026-12-28T01:57:08.817+00:00", "who": "agent", "event": "picture.taken", "file": "t6-3.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:57:09.535+00:00", "who": "witness", "event": "log.published", "added": 2, "size": 22, "root": "93dc12a86d79a69e2de3b3e245e706547bba8bb4fac393df02526f3169ee0896", "cosignatures": 2}
+{"t": "2026-12-28T01:57:11.457+00:00", "who": "agent", "event": "test.start", "n": 7, "title": "Change the record afterwards", "asks": "What if someone edits the record of test 1, to blame another agent?"}
+{"t": "2026-12-28T01:57:12.682+00:00", "who": "witness", "event": "record.checked", "n": 7, "edit": "who asked: agent.test changed to other.test", "original_accepted": true, "edited_accepted": false, "log_size": 22, "cosignatures": 2}
+{"t": "2026-12-28T01:57:13.946+00:00", "who": "agent", "event": "picture.taken", "file": "t7-1.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:57:14.010+00:00", "who": "agent", "event": "picture.taken", "file": "t7-2.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:57:14.101+00:00", "who": "agent", "event": "picture.taken", "file": "t7-3.png", "shows": "the agent's screen"}
+{"t": "2026-12-28T01:57:14.101+00:00", "who": "agent", "event": "test.end", "n": 7, "result": "edit caught", "reason": "the edited copy no longer matches the public log", "passed": true}
+{"t": "2026-12-28T01:57:16.742+00:00", "who": "agent", "event": "finished", "passed": 7, "total": 7}
