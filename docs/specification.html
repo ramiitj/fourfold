@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourfold protocol specification, draft 0.1</title>
+<meta name="description" content="The full Fourfold protocol specification, draft 0.1, by Venkat Ram Reddy Ganuthula and Roshini Ganuthula: signed terms, signed limits, a neutral witness and a public log.">
+<meta name="author" content="Venkat Ram Reddy Ganuthula, Roshini Ganuthula">
+<link rel="canonical" href="https://ramiitj.github.io/fourfold/specification.html">
+<link rel="icon" href="https://ramiitj.github.io/fourfold/mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="Fourfold protocol specification, draft 0.1"><meta property="og:description" content="The full Fourfold protocol specification, draft 0.1, by Venkat Ram Reddy Ganuthula and Roshini Ganuthula: signed terms, signed limits, a neutral witness and a public log."><meta property="og:url" content="https://ramiitj.github.io/fourfold/specification.html"><meta property="og:image" content="https://ramiitj.github.io/fourfold/poster.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="Fourfold: one shared record for every digital exchange"><meta name="citation_author" content="Ganuthula, Venkat Ram Reddy"><meta name="citation_author" content="Ganuthula, Roshini"><meta name="citation_publication_date" content="2026/12/27"><meta name="citation_doi" content="10.5281/zenodo.25692548"><meta name="citation_pdf_url" content="https://ramiitj.github.io/fourfold/fourfold-specification-0.1.pdf">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "author": [{"@type": "Person", "name": "Venkat Ram Reddy Ganuthula", "sameAs": "https://www.linkedin.com/in/ganuthula"}, {"@type": "Person", "name": "Roshini Ganuthula", "sameAs": "https://www.linkedin.com/in/roshiniganuthula"}], "datePublished": "2026-12-27", "version": "0.1", "inLanguage": "en", "license": "https://creativecommons.org/licenses/by/4.0/", "identifier": "https://doi.org/10.5281/zenodo.25692548", "sameAs": ["https://doi.org/10.5281/zenodo.25692548", "https://datatracker.ietf.org/doc/draft-ganuthula-fourfold/", "https://github.com/ramiitj/fourfold"], "headline": "Fourfold protocol specification, draft 0.1", "description": "The full Fourfold protocol specification, draft 0.1, by Venkat Ram Reddy Ganuthula and Roshini Ganuthula: signed terms, signed limits, a neutral witness and a public log.", "url": "https://ramiitj.github.io/fourfold/specification.html"}</script>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111116);--ink:light-dark(#16161d,#f4f4f1);--soft:light-dark(#5c5c66,#b0b0ba);--mist:light-dark(#f1f1ee,#1d1d25);--rule:light-dark(#dcdcd6,#34343f);--red:#ff5436;--blue:#2f5bea;--yel:#ffc42e;--blk:light-dark(#16161d,#2a2a35);--bad:light-dark(#c22d12,#ff8a73);--link:light-dark(#2f5bea,#8fabff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.015em}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:28px}h3{font-size:21px;font-weight:700;line-height:1.2}
+p{max-width:62ch}a{color:var(--link);text-underline-offset:3px}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}section.wrap{padding-top:clamp(56px,8vw,104px)}
+button,.btn{font:700 17px "Schibsted Grotesk",sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button.plain{background:var(--mist);color:var(--ink)}button:disabled{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style><style>main{max-width:860px;margin:0 auto;padding:32px max(4vw,18px) 80px}main>*{margin-top:18px}main h1{font-size:clamp(34px,5vw,52px)}main h2{font-size:30px;margin:48px 0 0}main h3{margin-top:30px}p,li{overflow-wrap:break-word}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:15px}td,th{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);min-width:120px}pre{overflow-x:auto;background:var(--mist);padding:16px;border-radius:8px;font-size:14px}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}.top{display:flex;gap:20px;flex-wrap:wrap;font-weight:700}</style>
+</head>
+<body><main><div class="top"><a href="./">Fourfold home</a><a href="fourfold-specification-0.1.pdf">PDF</a><a href="https://github.com/ramiitj/fourfold">Code</a></div>
+<h1 id="fourfold-one-shared-record-for-every-digital-exchange">Fourfold:
+one shared record for every digital exchange</h1>
+<p>Draft 0.1, 27 December 2026. This is a draft for comment, not a
+finished standard.</p>
+<p>Authors: Venkat Ram Reddy Ganuthula and Roshini Ganuthula</p>
+<p>Free to use, change and build on, including commercially. Please
+credit the authors: section 20 gives the wording.</p>
+<p>Licence: text under CC BY 4.0. Code under Apache 2.0. The authors
+intend to make the Open Web Foundation Agreement 1.0 patent commitment
+when they sign it; until then it is an intention, not a grant.</p>
+<h2 id="1-in-one-page">1. In one page</h2>
+<p>Someone makes a digital thing: a song, an article, a dataset, a piece
+of software, a service, a file of their own data. Someone else uses it.
+That user may be a person, an AI agent working for a person, or an AI
+agent that works for no one.</p>
+<p>Today each side keeps its own log. When they disagree, no log is
+neutral.</p>
+<p>Fourfold gives them one record. There are four players:</p>
+<ul>
+<li>the <strong>producer</strong> makes or owns the thing and sets the
+terms</li>
+<li>the <strong>consumer</strong> wants to use it, within limits</li>
+<li>the <strong>carrier</strong> completes the exchange: moves the
+money, the file or the parcel</li>
+<li>the <strong>witness</strong> belongs to none of them. It checks each
+action as it happens and logs a fingerprint of it</li>
+</ul>
+<p>Each player signs only its own part. The witness makes two checks on
+every action: is it inside what the consumer allowed, and is it inside
+what the producer offered? The details stay with the players. The public
+log holds only fingerprints.</p>
+<p>Money is optional. Free uses, data sharing and public forms work the
+same way as purchases.</p>
+<p>Words in capitals (MUST, SHOULD, MAY) have the meaning given in RFC
+2119 and RFC 8174.</p>
+<h2 id="2-the-players">2. The players</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Player</th>
+<th>Who that can be</th>
+<th>What it signs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Producer</td>
+<td>An artist, writer, developer, shop, publisher, lab, government
+office, a person sharing their own data, or an agent selling its
+work</td>
+<td>T terms, R response</td>
+</tr>
+<tr class="even">
+<td>Consumer</td>
+<td>A person, a delegated agent, or an autonomous agent (section
+2.1)</td>
+<td>M mandate, C confirmation, V revocation, A action</td>
+</tr>
+<tr class="odd">
+<td>Carrier</td>
+<td>A payment provider, marketplace, app store, host, courier or package
+registry</td>
+<td>O outcome</td>
+</tr>
+<tr class="even">
+<td>Witness</td>
+<td>A neutral operator of a transparency service</td>
+<td>W ticket, K key sighting, P policy, receipts</td>
+</tr>
+</tbody>
+</table>
+<p>Anyone can be a producer. Anyone can be both: a musician who licenses
+a sample is a consumer, and becomes a producer when the remix is
+offered.</p>
+<p>One organisation MAY play several parts in an exchange, with one
+exception: the witness MUST NOT be any other player in the same
+exchange, or be owned by one.</p>
+<h3 id="21-three-kinds-of-consumer">2.1 Three kinds of consumer</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Kind</th>
+<th>Who decides</th>
+<th>Who signs the action</th>
+<th>Who answers for it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Person</td>
+<td>The person</td>
+<td>The person's own mandate key</td>
+<td>The person</td>
+</tr>
+<tr class="even">
+<td>Delegated agent</td>
+<td>A person or organisation, through a mandate</td>
+<td>The agent's operator</td>
+<td>The operator if it goes outside the mandate; otherwise the
+person</td>
+</tr>
+<tr class="odd">
+<td>Autonomous agent</td>
+<td>The agent. It has no human owner</td>
+<td>The agent's own key</td>
+<td>Whoever the mandate names as <code>answerable</code>, or no one</td>
+</tr>
+</tbody>
+</table>
+<p>An autonomous agent writes its own mandate. That mandate proves the
+agent stayed inside limits it published in advance. It does not prove
+anyone will pay for a mistake. So the mandate MUST say who is
+answerable, and <code>none</code> is an allowed answer. A producer sees
+that answer before it decides. By default a producer's gate does not
+accept autonomous agents at all, and refuses money or contracts from any
+agent that no one answers for.</p>
+<h3 id="22-helpers">2.2 Helpers</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Helper</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Operator</td>
+<td>Runs a delegated agent. Signs its actions with the key it uses for
+Web Bot Auth</td>
+</tr>
+<tr class="even">
+<td>Attester</td>
+<td>Runs the screen where a person approves a mandate, or hosts an
+autonomous agent. Signs B, which vouches for a mandate key</td>
+</tr>
+<tr class="odd">
+<td>Co-signer</td>
+<td>An independent organisation that signs the log's checkpoint only if
+the log has just grown and nothing in it changed</td>
+</tr>
+<tr class="even">
+<td>Adjudicator</td>
+<td>An ombudsman, card network, platform or court. Signs D, a
+finding</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-how-an-exchange-works">3. How an exchange works</h2>
+<ol type="1">
+<li><strong>Terms.</strong> The producer signs what it offers: the
+thing, the permitted uses, the price (which may be zero) and the end
+date.</li>
+<li><strong>Mandate.</strong> The consumer signs what may be done: which
+kinds of action, with whom, for what purpose, up to what amount, sharing
+which data, and when to ask first.</li>
+<li><strong>Action.</strong> The person, or their agent, signs one exact
+action and sends it to the witness.</li>
+<li><strong>Ticket.</strong> The witness checks the action against the
+mandate and the terms and returns a signed ticket at once:
+<em>within</em> or <em>outside</em> for each.</li>
+<li><strong>Response.</strong> The producer looks at the ticket, accepts
+or refuses, and signs what it received and what it delivered.</li>
+<li><strong>Outcome.</strong> If a carrier was involved, it signs what
+was paid, delivered, failed or refunded.</li>
+<li><strong>Receipt.</strong> Within ten minutes, the witness adds the
+entries to its log. Co-signers sign the new checkpoint. Anyone holding
+an entry can now prove it was logged.</li>
+</ol>
+<p>Steps 1 and 2 happen once and serve many exchanges. A producer that
+has not published terms can still take part; the ticket then says the
+terms are <em>not stated</em>.</p>
+<h2 id="4-entries">4. Entries</h2>
+<p>Every entry is a SCITT signed statement (RFC 9943): a COSE_Sign1
+message (RFC 9052), tag 18, signed with Ed25519 (COSE algorithm
+-19).</p>
+<h3 id="41-header">4.1 Header</h3>
+<p>The protected header carries:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Label</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>algorithm: -19</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>content type: <code>application/fourfold-entry+cbor</code></td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>key id: the SHA-256 JWK thumbprint of the signing key</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>CWT claims: 1 issuer, 2 subject, 6 time signed, and 8 the public key
+itself when the signer has no web address</td>
+</tr>
+<tr class="odd">
+<td><code>ff</code></td>
+<td><code>v</code> version, <code>type</code>, <code>prev</code> id of
+the entry this one follows, <code>nonce</code>, <code>ckpt</code> last
+checkpoint the signer saw (optional)</td>
+</tr>
+</tbody>
+</table>
+<p>The unprotected header MUST be empty when an entry is submitted. An
+entry's id is the SHA-256 of its bytes.</p>
+<p>The subject of A, W, R and O entries is the exchange id. All entries
+of one exchange share it. An exchange has exactly one A.</p>
+<h3 id="42-payload-commitments">4.2 Payload: commitments</h3>
+<p>The payload is a CBOR map from each field name to a commitment. A
+commitment is the SHA-256 of an <em>opening</em>, and an opening is the
+CBOR array <code>[salt, name, value]</code> with a random salt of at
+least 16 bytes.</p>
+<p>The signature covers the commitments. So a witness can verify a
+signature before any field is revealed, and a player can later reveal
+one field without revealing the rest. A verifier hashes the opening
+bytes exactly as received.</p>
+<h3 id="43-entry-types">4.3 Entry types</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Signed by</th>
+<th>Follows</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T terms</td>
+<td>producer</td>
+<td>nothing</td>
+<td><code>artefact</code> {id, digest}, <code>derived_from</code>,
+<code>policy</code> {grants, conditions, carriers, expires}</td>
+</tr>
+<tr class="even">
+<td>M mandate</td>
+<td>consumer's mandate key</td>
+<td>nothing</td>
+<td><code>authority</code>, <code>operator</code>,
+<code>answerable</code>, <code>home_witness</code>, <code>policy</code>
+{classes, producers, purposes, limit, ask_above, currency, ask_first,
+data, expires}</td>
+</tr>
+<tr class="odd">
+<td>B binding</td>
+<td>attester</td>
+<td>nothing</td>
+<td><code>key</code>, <code>method</code> (passkey, host or
+account)</td>
+</tr>
+<tr class="even">
+<td>C confirmation</td>
+<td>mandate key</td>
+<td>M</td>
+<td><code>proposal</code>, <code>decision</code></td>
+</tr>
+<tr class="odd">
+<td>V revocation</td>
+<td>mandate key</td>
+<td>M</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>A action</td>
+<td>person, operator or autonomous agent</td>
+<td>T, or nothing</td>
+<td><code>mandate_ref</code>, <code>proposal_salt</code>,
+<code>class</code>, <code>purpose</code>, <code>producer</code>,
+<code>artefact</code>, <code>units</code>, <code>amount</code>,
+<code>currency</code>, <code>data_shared</code>,
+<code>request_digest</code>, <code>agent</code></td>
+</tr>
+<tr class="odd">
+<td>W ticket</td>
+<td>witness</td>
+<td>A, R or O</td>
+<td>on A: <code>mandate</code>, <code>terms</code>,
+<code>authority</code>, <code>answerable</code>, <code>assurance</code>,
+<code>late</code>, <code>reasons</code>, <code>ledger_after</code>,
+<code>log_by</code>; on R and O: <code>flags</code>,
+<code>ledger_after</code>, <code>log_by</code></td>
+</tr>
+<tr class="even">
+<td>R response</td>
+<td>producer</td>
+<td>A</td>
+<td><code>request_digest</code>, <code>status</code> (accepted,
+refused), <code>witness_status</code>, <code>amount</code>,
+<code>currency</code>, <code>carrier</code>,
+<code>delivered_digest</code></td>
+</tr>
+<tr class="odd">
+<td>O outcome</td>
+<td>carrier or producer</td>
+<td>A</td>
+<td><code>status</code> (settled, delivered, failed, refunded),
+<code>amount</code>, <code>currency</code>, <code>ref</code></td>
+</tr>
+<tr class="even">
+<td>D finding</td>
+<td>adjudicator</td>
+<td>A</td>
+<td><code>finding</code></td>
+</tr>
+<tr class="odd">
+<td>K key sighting</td>
+<td>witness</td>
+<td>nothing</td>
+<td><code>kid</code>, <code>pub</code>, <code>seen</code></td>
+</tr>
+<tr class="even">
+<td>P policy</td>
+<td>witness</td>
+<td>nothing</td>
+<td>the registration policy in force</td>
+</tr>
+</tbody>
+</table>
+<p>Amounts are whole numbers in the smallest unit the parties agree for
+the currency. They MUST NOT be negative or fractional.</p>
+<h3 id="44-classes-and-purposes">4.4 Classes and purposes</h3>
+<p>A class says what kind of action it is. The first set is
+<code>access</code>, <code>buy</code>, <code>subscribe</code>,
+<code>hire</code>, <code>submit</code>, <code>share</code>,
+<code>send</code>, <code>publish</code> and <code>change</code>. A
+purpose says what the thing will be used for, such as
+<code>display</code>, <code>quote</code>, <code>train</code>,
+<code>remix</code>, <code>install</code>, <code>travel</code> or
+<code>delivery</code>. Both lists are open. A producer SHOULD reuse
+terms from its existing licence, such as RSL or AIPREF categories, where
+they fit.</p>
+<h3 id="45-where-a-thing-came-from">4.5 Where a thing came from</h3>
+<p><code>derived_from</code> lists the works a thing builds on. Each
+item is the source's id, the id of its terms entry, and the id of the
+action that licensed it. This records a claim and where to check it. It
+does not prove that nothing was left out. It can point to C2PA Content
+Credentials for detail about the file itself.</p>
+<h2 id="5-what-the-witness-checks">5. What the witness checks</h2>
+<h3 id="51-every-entry">5.1 Every entry</h3>
+<p>The witness MUST reject an entry unless:</p>
+<ol type="1">
+<li>The signature verifies, and the key belongs to the issuer (section
+8).</li>
+<li>The signing time is within 120 seconds of the witness's clock, or
+the late filing rules apply (section 7.2).</li>
+<li>The same key has not used the same nonce before.</li>
+<li>The entry it follows is registered and is of the right type.</li>
+</ol>
+<h3 id="52-every-action">5.2 Every action</h3>
+<p>The submitter opens the action's fields and the
+<strong>whole</strong> <code>policy</code> of the mandate to the
+witness, and the terms' <code>artefact</code> and <code>policy</code> if
+there are terms. A missing or altered field MUST be rejected.</p>
+<p>The witness MUST check that the signer is the one the mandate names:
+the operator for a delegated agent, the mandate's own key for a person
+or an autonomous agent. Then it makes two checks.</p>
+<p><strong>Inside the mandate?</strong> The action is outside if any of
+these is true: the mandate is revoked or expired; the class, producer,
+purpose, data or currency is not allowed; the running total would pass
+<code>limit</code>; or a yes was needed and none was given.</p>
+<p>A yes is needed when the class is in <code>ask_first</code>, or when
+the running total would pass <code>ask_above</code>. A yes MUST NOT lift
+<code>limit</code>.</p>
+<p>A yes is given to one exact proposal: the SHA-256 of the CBOR array
+of a salt and the action's class, purpose, producer, artefact, units,
+amount, currency, data and request digest. If any of them changes, the
+yes does not apply. A yes works once.</p>
+<p><strong>Inside the terms?</strong> The action is outside if the terms
+are from another producer, for another artefact or expired; if the use
+was not offered; or if the amount is not the price times the units. A
+grant with no fixed price accepts any amount.</p>
+<p>The witness signs a ticket with both answers. An action that is
+outside is still logged. The witness records it; the producer decides
+what to do.</p>
+<h3 id="53-every-response-and-outcome">5.3 Every response and
+outcome</h3>
+<p>The witness compares them with the action and lists any mismatch as a
+flag:</p>
+<ul>
+<li><em>request differs</em>: the producer received something other than
+what was signed</li>
+<li><em>amount differs</em>: the producer accepted a different
+amount</li>
+<li><em>more settled than accepted</em>, <em>settled without an accepted
+response</em>, <em>settled without a reservation</em>, <em>currency
+differs</em></li>
+</ul>
+<p>Only the producer named in the action can respond. Only the producer,
+a carrier named in its terms or a carrier named in its response can
+report an outcome. Without that rule, an agent could report a false
+failure and free up its own budget.</p>
+<h2 id="6-tickets-and-receipts">6. Tickets and receipts</h2>
+<p>A checkout cannot wait for a log to be merged and co-signed. A
+dispute should not rest on one company's word. So there are two
+proofs.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Ticket</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>When</td>
+<td>At once</td>
+<td>Within 10 minutes</td>
+</tr>
+<tr class="even">
+<td>What it is</td>
+<td>A signed W entry</td>
+<td>An RFC 9942 inclusion receipt, under a checkpoint with at least two
+independent co-signatures</td>
+</tr>
+<tr class="odd">
+<td>Trust needed</td>
+<td>The witness</td>
+<td>The witness or the co-signers</td>
+</tr>
+<tr class="even">
+<td>Used for</td>
+<td>Letting an action through</td>
+<td>Settling a dispute</td>
+</tr>
+</tbody>
+</table>
+<p>A ticket carries <code>log_by</code>, the time by which its entries
+will be in the log. A ticket with no matching receipt after that time is
+signed evidence that the witness failed. Certificate Transparency works
+the same way.</p>
+<p>A co-signer MUST check that the new checkpoint is consistent with the
+last one it signed (RFC 9162) before signing. It MUST refuse if it is
+not.</p>
+<h2 id="7-the-gate">7. The gate</h2>
+<p>A producer publishes a gate at <code>/.well-known/fourfold</code>,
+with one rule per class of action:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ticket</code></td>
+<td>whether a ticket is required</td>
+</tr>
+<tr class="even">
+<td><code>accept</code></td>
+<td>which kinds of consumer are accepted</td>
+</tr>
+<tr class="odd">
+<td><code>assurance</code></td>
+<td><code>asserted</code>, or <code>attested</code> if an independent
+attester must have vouched for the mandate key</td>
+</tr>
+<tr class="even">
+<td><code>if_down</code></td>
+<td><code>refuse</code> or <code>proceed</code> when the witness does
+not answer</td>
+</tr>
+<tr class="odd">
+<td><code>accept_unanswerable</code></td>
+<td>whether to accept money or contracts from an agent no one answers
+for. Off unless set</td>
+</tr>
+</tbody>
+</table>
+<p>The default is: ticket required, people and delegated agents
+accepted, refuse if the witness is down.</p>
+<p>A producer MUST check that the ticket is signed by a witness it
+trusts, is for this exact action, is less than 120 seconds old and has
+not been used before.</p>
+<h3 id="71-skipping-the-witness">7.1 Skipping the witness</h3>
+<p>A producer that does not require tickets can still be protected after
+the fact. It can report an action that was never registered. The witness
+checks both signatures and logs <em>action not registered</em> against
+the agent's operator. If the producer neither requires a ticket nor
+reports, a skipped witness goes unseen.</p>
+<h3 id="72-when-the-witness-is-down">7.2 When the witness is down</h3>
+<p>If the gate says <code>proceed</code>, the producer signs R with
+<code>witness_status</code> <em>unavailable</em>. The action can then be
+filed for up to 24 hours, but only together with that signed note. The
+witness checks it as usual and marks it <em>late</em>.</p>
+<h2 id="8-keys">8. Keys</h2>
+<p><strong>Players with a web address</strong> (producers, operators,
+carriers, attesters, adjudicators) publish their keys at that address.
+Operators use their Web Bot Auth key directory. The first time a witness
+sees a key it fetches it over HTTPS and logs a K entry with the key
+itself. If the player later deletes the key, the K entry still proves
+whose signature it was. A retired key cannot sign new entries. A witness
+SHOULD fetch key sets again at least daily.</p>
+<p><strong>Players without one</strong> (people and autonomous agents)
+use a self-certifying key. The issuer name is the key's thumbprint (RFC
+9278), and the key travels in the entry. A person SHOULD use a fresh key
+for every mandate, so mandates cannot be linked.</p>
+<p>A self-certifying key proves that the same key signed. It does not
+prove there is a person behind it. An operator could make one up. So the
+witness reports the assurance level:</p>
+<ul>
+<li><em>asserted</em>: nobody independent has vouched for the key</li>
+<li><em>attested</em>: an attester that is not the operator has signed a
+B entry for it</li>
+</ul>
+<p><strong>Passkeys</strong> fit here. A passkey belongs to one website,
+so it belongs to the attester's approval screen, not to each producer.
+The person approves the mandate with the passkey. The challenge is the
+SHA-256 of the text <code>fourfold/0.1 mandate</code> followed by the
+mandate's id. The attester checks the assertion, including that the
+person was verified, and signs B.</p>
+<h2 id="9-the-budget">9. The budget</h2>
+<p>Each mandate names one home witness. Every action under the mandate
+goes there, so one running total covers all producers.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Event</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Action inside the mandate, with an amount</td>
+<td>The amount is reserved</td>
+</tr>
+<tr class="even">
+<td>Producer refuses, or carrier reports failure</td>
+<td>The reservation is released</td>
+</tr>
+<tr class="odd">
+<td>Carrier reports settlement</td>
+<td>The reservation is replaced by the amount actually paid</td>
+</tr>
+<tr class="even">
+<td>Refund</td>
+<td>The refunded amount is given back. It cannot exceed what was
+paid</td>
+</tr>
+<tr class="odd">
+<td>No answer for 7 days</td>
+<td>The reservation lapses</td>
+</tr>
+<tr class="even">
+<td>Action outside the mandate</td>
+<td>Nothing is reserved. If it is paid anyway, the payment counts and is
+flagged</td>
+</tr>
+</tbody>
+</table>
+<p>The running total goes only to the consumer's side. The ledger is
+deleted 30 days after the mandate expires.</p>
+<h2 id="10-who-sees-what">10. Who sees what</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Consumer side</th>
+<th>Producer</th>
+<th>Carrier</th>
+<th>Witness</th>
+<th>Public log</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Terms</td>
+<td>yes</td>
+<td>yes</td>
+<td>if shown</td>
+<td>yes</td>
+<td>fingerprint</td>
+</tr>
+<tr class="even">
+<td>Mandate policy and limits</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+<td>yes, during the check</td>
+<td>fingerprint</td>
+</tr>
+<tr class="odd">
+<td>Which mandate an action belongs to</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td>Producer, thing, amount, purpose</td>
+<td>yes</td>
+<td>yes</td>
+<td>its own part</td>
+<td>yes</td>
+<td>fingerprint</td>
+</tr>
+<tr class="odd">
+<td>Running total and reasons</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+<td>fingerprint</td>
+</tr>
+<tr class="even">
+<td>Prompts, chats, agent reasoning</td>
+<td>consumer side only</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>The witness sees who is dealing with whom, for what and for how much.
+This is a real cost. It is the price of checking an action against both
+sides' rules.</p>
+<p>A witness MUST NOT use what it sees for anything else. It MUST
+discard opened fields after the check, except those it needs to compare
+later entries: the producer, the amount, the currency, the request
+digest and the running total. These go when the ledger goes. The code in
+this package keeps the signed entries in memory and does not implement
+storage or deletion.</p>
+<p>In the reference code, a mandate cannot be linked across producers
+from what they are given: each action carries a fresh commitment to the
+mandate. An operator's key is the same everywhere, and network addresses
+and timing can still reveal links.</p>
+<p>Deleting an opening makes its commitment practically impossible to
+read, and the log still verifies. Whether that satisfies a legal right
+to erasure depends on the law and the facts. Take legal advice.</p>
+<h2 id="11-disputes">11. Disputes</h2>
+<p>A party gives the adjudicator its entries, the receipts and only the
+openings that matter. The adjudicator checks signatures, receipts and
+digests. These are starting points, and any of them can be rebutted:</p>
+<table>
+<thead>
+<tr class="header">
+<th>The record shows</th>
+<th>It points to</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Outside the mandate, delegated agent</td>
+<td>The agent's operator</td>
+</tr>
+<tr class="even">
+<td>Outside the mandate, autonomous agent</td>
+<td>Whoever is named answerable, or no one</td>
+</tr>
+<tr class="odd">
+<td>Outside the mandate, and accepted with that ticket in hand</td>
+<td>Also the producer</td>
+</tr>
+<tr class="even">
+<td>Outside the terms</td>
+<td>The consumer side</td>
+</tr>
+<tr class="odd">
+<td>The delivered file is not the one in the terms</td>
+<td>The producer</td>
+</tr>
+<tr class="even">
+<td>More settled than accepted</td>
+<td>The carrier</td>
+</tr>
+<tr class="odd">
+<td>Request digests differ</td>
+<td>Undecided. Compare the signed web request with both digests</td>
+</tr>
+<tr class="even">
+<td>Inside the mandate and the terms</td>
+<td>The consumer's own instruction</td>
+</tr>
+<tr class="odd">
+<td>No registered action, although a ticket was required</td>
+<td>The agent's operator</td>
+</tr>
+</tbody>
+</table>
+<p>A player that never agreed to use Fourfold loses nothing by not
+signing. None of this has legal force until a contract, network,
+regulator or court gives it some.</p>
+<h2 id="12-use-cases">12. Use cases</h2>
+<p>Each of these runs as a test in the package.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Use</th>
+<th>Producer</th>
+<th>Consumer</th>
+<th>Carrier</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Buying an illustration</td>
+<td>illustrator</td>
+<td>person</td>
+<td>payment provider</td>
+<td>UC-01</td>
+</tr>
+<tr class="even">
+<td>Booking a flight</td>
+<td>airline</td>
+<td>delegated agent</td>
+<td>payment provider</td>
+<td>UC-02</td>
+</tr>
+<tr class="odd">
+<td>Buying weather data</td>
+<td>data service</td>
+<td>autonomous agent</td>
+<td>payment provider</td>
+<td>UC-03</td>
+</tr>
+<tr class="even">
+<td>Quoting an article, but not training on it</td>
+<td>news site</td>
+<td>delegated agent</td>
+<td>none</td>
+<td>UC-04</td>
+</tr>
+<tr class="odd">
+<td>Licensing a dataset for training</td>
+<td>archive</td>
+<td>delegated agent</td>
+<td>payment provider</td>
+<td>UC-05</td>
+</tr>
+<tr class="even">
+<td>Remixing a song</td>
+<td>musician, then remixer</td>
+<td>person</td>
+<td>payment provider</td>
+<td>UC-06</td>
+</tr>
+<tr class="odd">
+<td>Sharing your own location</td>
+<td>you</td>
+<td>delivery company's agent</td>
+<td>none</td>
+<td>UC-07</td>
+</tr>
+<tr class="even">
+<td>Hiring another agent</td>
+<td>reviewing agent</td>
+<td>delegated agent</td>
+<td>payment provider</td>
+<td>UC-08</td>
+</tr>
+<tr class="odd">
+<td>Installing a software package</td>
+<td>developer</td>
+<td>coding agent</td>
+<td>none</td>
+<td>UC-09</td>
+</tr>
+<tr class="even">
+<td>Filling in a public form</td>
+<td>government office</td>
+<td>delegated agent</td>
+<td>none</td>
+<td>UC-10</td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-threats">13. Threats</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Threat</th>
+<th>Defence</th>
+<th>What is left</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Forged or altered entry</td>
+<td>Signatures, published keys</td>
+<td>A stolen key signs valid entries until it is retired</td>
+</tr>
+<tr class="even">
+<td>Replay</td>
+<td>Nonces, time window, one action per exchange, single-use
+tickets</td>
+<td>None known</td>
+</tr>
+<tr class="odd">
+<td>Agent hides part of the mandate</td>
+<td>Whole policy opened and checked against the signed commitment</td>
+<td>None known</td>
+</tr>
+<tr class="even">
+<td>Agent reuses a yes for something else</td>
+<td>The yes names one exact proposal and works once</td>
+<td>None known</td>
+</tr>
+<tr class="odd">
+<td>Spending split across producers</td>
+<td>One home witness, one running total</td>
+<td>Works only where the witness is used (section 7.1)</td>
+</tr>
+<tr class="even">
+<td>Agent invents a person</td>
+<td><em>Asserted</em> or <em>attested</em> on every ticket</td>
+<td>An attester that lies, or that secretly works with the operator</td>
+</tr>
+<tr class="odd">
+<td>Agent frees its budget with a false outcome</td>
+<td>Only named carriers can report</td>
+<td>A carrier or producer that colludes with the agent</td>
+</tr>
+<tr class="even">
+<td>Producer delivers something else</td>
+<td>Digest in the terms and in the response</td>
+<td>Needs a producer that signs truthfully, or a consumer that keeps the
+file</td>
+</tr>
+<tr class="odd">
+<td>Backdated late filing</td>
+<td>Needs the producer's signed note, within 24 hours</td>
+<td>An agent and a producer that collude</td>
+</tr>
+<tr class="even">
+<td>Two versions of the log</td>
+<td>Co-signers check consistency</td>
+<td>Collusion by the witness and enough co-signers</td>
+</tr>
+<tr class="odd">
+<td>Witness issues a ticket and never logs it</td>
+<td><code>log_by</code> in the signed ticket</td>
+<td>Detected afterwards, not prevented</td>
+</tr>
+<tr class="even">
+<td>Agent is tricked while inside its mandate</td>
+<td>Record shows the action was allowed</td>
+<td>The loss stands. Tight limits are the defence</td>
+</tr>
+</tbody>
+</table>
+<h2 id="14-what-fourfold-cannot-do">14. What Fourfold cannot do</h2>
+<ul>
+<li>Make a dishonest player honest. It records what they signed.</li>
+<li>Prove that a mandate is what the person really wanted.</li>
+<li>See an action that neither side reports.</li>
+<li>Stop someone misusing a thing after it has been delivered. It proves
+what use was agreed.</li>
+<li>Prove that a producer owns what it offers. It proves who made the
+claim, and when.</li>
+<li>Make an autonomous agent pay. It shows in advance that no one
+will.</li>
+<li>Protect against every player colluding.</li>
+</ul>
+<h2 id="15-web-interface">15. Web interface</h2>
+<p>A witness serves the SCITT reference API (RFC 10103) and three
+additions.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Request</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST /entries</code></td>
+<td>Register an entry that needs no openings. Returns 202 with a
+location</td>
+</tr>
+<tr class="even">
+<td><code>GET /entries/{id}</code></td>
+<td>204 while waiting, then 200 with the receipt</td>
+</tr>
+<tr class="odd">
+<td><code>GET /.well-known/scitt-keys</code></td>
+<td>The witness's keys</td>
+</tr>
+<tr class="even">
+<td><code>POST /fourfold/register</code>, <code>check</code>,
+<code>respond</code>, <code>settle</code></td>
+<td>Submit an entry with its openings. The last three return a
+ticket</td>
+</tr>
+<tr class="odd">
+<td><code>GET /fourfold/checkpoint</code></td>
+<td>The latest co-signed checkpoint</td>
+</tr>
+</tbody>
+</table>
+<p>Openings MUST be sent over HTTPS. An agent's request to a producer
+SHOULD carry an HTTP Message Signature (RFC 9421) in the Web Bot Auth
+profile, made with the same key that signed the action and covering the
+body's digest.</p>
+<p><strong>Names not yet registered.</strong>
+<code>/.well-known/fourfold</code> and
+<code>application/fourfold-entry+cbor</code> are placeholders until they
+are registered with IANA. The header label <code>ff</code> is a text
+label and needs no registration.</p>
+<h2 id="16-conformance">16. Conformance</h2>
+<p>A witness conforms if it passes tests FF-01 to FF-18, AT-01 to AT-09,
+PR-01 to PR-03 and the test vectors. A producer conforms if it publishes
+its keys and gate, applies section 7 and signs responses. An operator
+conforms if it registers every action before acting and opens the whole
+mandate policy.</p>
+<p><code>vectors/vectors.json</code> holds 21 fixed cases as exact
+bytes, with the expected answer to each: valid and altered entries,
+receipts and verdicts.</p>
+<h2 id="17-paying-for-the-witness">17. Paying for the witness</h2>
+<p>This section is a proposal, open for comment. A record nobody pays
+for will not last, and a witness paid by one side is not neutral.</p>
+<ul>
+<li>Checking a receipt is free for everyone.</li>
+<li>The party that requires tickets pays for them, at one flat price per
+ticket.</li>
+<li>The price MUST NOT depend on the answer.</li>
+<li>A witness publishes its prices, owners and largest customers.</li>
+<li>At least two unrelated witnesses should exist before any producer
+makes tickets compulsory.</li>
+</ul>
+<p>Each player has a reason to join. Producers get proof of the use that
+was agreed. People get a limit that is checked by someone other than the
+agent's maker. Operators get proof that they stayed inside their
+instructions. Carriers get fewer arguments to settle by hand.</p>
+<h2 id="18-related-work">18. Related work</h2>
+<p>Fourfold builds on RFC 9943 (SCITT), RFC 9942 (COSE receipts), RFC
+10103 (SCITT reference APIs), RFC 9052 (COSE), RFC 9162 (Certificate
+Transparency), RFC 9421 (HTTP Message Signatures) and WebAuthn. Web Bot
+Auth is still an IETF working group draft
+(draft-ietf-webbotauth-httpsig-protocol).</p>
+<p>Most of the parts are not new. These are the closest works we found
+on 27 December 2026. We read most of them in summary only, so
+corrections are welcome.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Work</th>
+<th>What it covers</th>
+<th>How Fourfold differs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AP2 0.2; Verifiable Intent</td>
+<td>Signed checkout and payment mandates, and receipts, for agent
+payments</td>
+<td>Adds a witness, the producer's terms and uses with no payment. An
+AP2 mandate can be carried by digest</td>
+</tr>
+<tr class="even">
+<td>draft-romo-scitt-agentic-commerce-receipts</td>
+<td>SCITT receipts for agent commerce</td>
+<td>The log checks each action, and more than one player signs</td>
+</tr>
+<tr class="odd">
+<td>draft-hulea-wimse-agent-mandate</td>
+<td>Agent mandates with cumulative budgets</td>
+<td>The budget is kept by one witness for all producers</td>
+</tr>
+<tr class="even">
+<td>draft-mih-agent-bilateral-attestation;
+draft-mih-agent-settlement-records</td>
+<td>Both sides of an action or payment sign their own half</td>
+<td>Adds a neutral check at the time of the action</td>
+</tr>
+<tr class="odd">
+<td>draft-xg-payment-dispute-profile</td>
+<td>Dispute evidence for card payments</td>
+<td>Not limited to cards; checks before, not only after</td>
+</tr>
+<tr class="even">
+<td>Notarized Agents (arXiv 2606.04193)</td>
+<td>The receiving service signs and logs what it received</td>
+<td>Adds the mandate, the terms and the outcome</td>
+</tr>
+<tr class="odd">
+<td>draft-nelson-agent-delegation-receipts; Mandato (arXiv
+2608.14074)</td>
+<td>User-signed authority checked before each agent action</td>
+<td>Adds the producer's side and an outside witness</td>
+</tr>
+<tr class="even">
+<td>RSL 1.0; draft-wallace-aipref-grant-binding</td>
+<td>Machine-readable licence terms and signed grants</td>
+<td>Records whether a use matched the terms. RSL terms can be the source
+of a T entry</td>
+</tr>
+<tr class="odd">
+<td>Aegon (arXiv 2604.06693); FORA</td>
+<td>Licensed content access for AI agents with a ledger or signed
+receipts</td>
+<td>Covers the consumer's limits as well as the licence, and uses other
+than content</td>
+</tr>
+<tr class="even">
+<td>C2PA Content Credentials</td>
+<td>Where a file came from and how it was edited</td>
+<td>Records the exchange, not the file's history</td>
+</tr>
+<tr class="odd">
+<td>draft-noa-scitt-ai-agent-receipt;
+draft-emirdag-scitt-ai-agent-execution;
+draft-sahu-agent-action-receipts; draft-sharif-agent-audit-trail;
+draft-farley-acta-signed-receipts; draft-maintainer-1f916-agent-record;
+draft-kumaresan-counter-sign</td>
+<td>Receipts, logs and approvals for agent actions</td>
+<td>Joins several players in one checked record</td>
+</tr>
+</tbody>
+</table>
+<p>What we have not found elsewhere is the combination: a neutral
+witness that checks every action against both the consumer's mandate and
+the producer's terms as it happens, and keeps one budget across all
+producers.</p>
+<p><strong>Patents.</strong> We have not done a patent search. A web
+search turned up three United States patents assigned to Citibank. One
+(12,587,490) covers AI agents checking requests to use digital content
+against stored policies. The other two (12,592,897 and 12,621,253) cover
+managing AI agents' resources. The SCITT working group page lists
+intellectual property disclosures on some related drafts. Anyone
+planning to build on this should get legal advice.</p>
+<h2 id="19-open-questions">19. Open questions</h2>
+<ol type="1">
+<li>Who should run the first two witnesses, and who should co-sign?</li>
+<li>Can a witness check an action without learning the producer or the
+amount? Zero-knowledge proofs may help, at a cost.</li>
+<li>How should a mandate move to another home witness if the first one
+closes?</li>
+<li>What should <code>answerable</code> require of an autonomous agent:
+a deposit, insurance, a registered host?</li>
+<li>Which classes and purposes should be shared by everyone?</li>
+</ol>
+<h2 id="20-credit-and-citation">20. Credit and citation</h2>
+<p>Copying or adapting this text requires credit to the authors (CC BY
+4.0). Redistributing the code requires keeping its copyright and NOTICE
+files (Apache 2.0). If you write your own implementation from this
+specification, we ask you to credit it too, in your documentation or
+credits page:</p>
+<blockquote>
+<p>Based on Fourfold by Venkat Ram Reddy Ganuthula and Roshini
+Ganuthula.</p>
+</blockquote>
+<p>To cite it in a paper:</p>
+<p>Ganuthula, V. R. R., &amp; Ganuthula, R. (2026). <em>Fourfold: one
+shared record for every digital exchange</em> (Draft 0.1, 27 December
+2026). CC BY 4.0.</p>
+<div class="annex"></div>
+
+<h2 id="annex-a-test-results">Annex A. Test results</h2>
+<p>Run on 27 December 2026 with Python 3.13.18 and Node v22.24.0. These
+are the programs' own output, not a summary written by hand.</p>
+<ul>
+<li>49 of 49 tests passed.</li>
+<li>21 of 21 fixed vectors gave the expected answer in a separate
+JavaScript verifier.</li>
+<li>38 of 38 safeguards, when removed one at a time, made at least one
+test fail.</li>
+</ul>
+<p>Limits of this evidence: both programs were written by the same
+authors, everything ran on one machine, and no outside party has
+reviewed it.</p>
+<h3 id="use-cases">Use cases</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>What it does</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UC-01</td>
+<td>A person buys an illustration from its maker</td>
+<td>Pass. within, accepted, settled; file matches the offer</td>
+</tr>
+<tr class="even">
+<td>UC-02</td>
+<td>A person's agent books a flight, and asks before going over</td>
+<td>Pass. without a yes: refused (needed a yes first); with a yes:
+accepted and settled</td>
+</tr>
+<tr class="odd">
+<td>UC-03</td>
+<td>An agent with no human owner buys weather data</td>
+<td>Pass. accepted; the host <a
+href="https://wallet.example">https://wallet.example</a> answers for
+it</td>
+</tr>
+<tr class="even">
+<td>UC-04</td>
+<td>A news site allows quoting but not training</td>
+<td>Pass. quote: accepted; train: refused, use not offered</td>
+</tr>
+<tr class="odd">
+<td>UC-05</td>
+<td>A lab licenses a dataset for training</td>
+<td>Pass. training use bought on the maker's terms</td>
+</tr>
+<tr class="even">
+<td>UC-06</td>
+<td>A consumer remixes a song and becomes a producer</td>
+<td>Pass. the remix's terms point to the original and to the licence
+that allowed it</td>
+</tr>
+<tr class="odd">
+<td>UC-07</td>
+<td>A person is the producer: their own location data</td>
+<td>Pass. delivery: accepted; advertising: refused; after a day:
+refused</td>
+</tr>
+<tr class="even">
+<td>UC-08</td>
+<td>One agent hires another to review code</td>
+<td>Pass. hired, delivered, settled</td>
+</tr>
+<tr class="odd">
+<td>UC-09</td>
+<td>A coding agent installs a package, and it is not the one
+published</td>
+<td>Pass. swap found from the two digests; points to the producer</td>
+</tr>
+<tr class="even">
+<td>UC-10</td>
+<td>A free public form: only the data the person allowed</td>
+<td>Pass. name and address: accepted; health: refused. No terms and no
+money needed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="core-rules">Core rules</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>What it does</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FF-01</td>
+<td>Four entries share one exchange and all are accepted</td>
+<td>Pass. one exchange id on all four; second action on it rejected:
+exchange already has an action</td>
+</tr>
+<tr class="even">
+<td>FF-02</td>
+<td>People, carriers and adjudicators all have verifiable keys</td>
+<td>Pass. accepted entry types: A D K M O P R T W</td>
+</tr>
+<tr class="odd">
+<td>FF-03</td>
+<td>Late filing works for three hours, not for two days, and needs the
+producer's note</td>
+<td>Pass. after 3 h: filed, marked late and outside; after 2 days:
+rejected</td>
+</tr>
+<tr class="even">
+<td>FF-04</td>
+<td>A yes lifts the ask-first line, never the limit</td>
+<td>Pass. 48,000 no yes: outside; 48,000 with yes: within; 70,000 with
+yes: outside</td>
+</tr>
+<tr class="odd">
+<td>FF-05</td>
+<td>Two small purchases cannot slip past the line together</td>
+<td>Pass. first within (12,000 used); second outside</td>
+</tr>
+<tr class="even">
+<td>FF-06</td>
+<td>The producer never learns the mandate, the budget or the
+reasons</td>
+<td>Pass. two producers, same mandate: nothing in what they hold links
+the two</td>
+</tr>
+<tr class="odd">
+<td>FF-07</td>
+<td>A ticket comes at once; the co-signed receipt follows</td>
+<td>Pass. gate opened on the ticket; receipt verified 9 min later; one
+co-signature, or one used twice, is not enough</td>
+</tr>
+<tr class="even">
+<td>FF-08</td>
+<td>A refusal, a failure, a refund and a silence all give the budget
+back</td>
+<td>Pass. budget back to 0 in all four; a refund above what was paid is
+rejected</td>
+</tr>
+<tr class="odd">
+<td>FF-09</td>
+<td>Amounts are compared across the action, the response and the
+outcome</td>
+<td>Pass. asked 500, accepted 700, settled 900: every step flagged</td>
+</tr>
+<tr class="even">
+<td>FF-10</td>
+<td>Only a carrier the producer named can report an outcome</td>
+<td>Pass. agent's fake 'failed' rejected (signer is not a carrier the
+producer named); budget unchanged</td>
+</tr>
+<tr class="odd">
+<td>FF-11</td>
+<td>The full policy must be shown, unaltered</td>
+<td>Pass. field 'policy' does not match its commitment</td>
+</tr>
+<tr class="even">
+<td>FF-12</td>
+<td>A mandate key vouched for only by the agent's own operator stays
+'asserted'</td>
+<td>Pass. operator's own word: asserted, refused; independent passkey
+check: attested, accepted</td>
+</tr>
+<tr class="odd">
+<td>FF-13</td>
+<td>A passkey approval is tied to one mandate, one screen and a verified
+person</td>
+<td>Pass. valid approval passes; five altered ones fail</td>
+</tr>
+<tr class="even">
+<td>FF-14</td>
+<td>Revoking a mandate stops the next action</td>
+<td>Pass. before: within; after: outside, refused; the operator cannot
+revoke for the person</td>
+</tr>
+<tr class="odd">
+<td>FF-15</td>
+<td>An agent that skips the witness is reported by the producer</td>
+<td>Pass. logged as 'action not registered' against <a
+href="https://agent.example">https://agent.example</a></td>
+</tr>
+<tr class="even">
+<td>FF-16</td>
+<td>Every entry is a valid SCITT signed statement</td>
+<td>Pass. 13 entries: COSE_Sign1, kid, issuer and subject in the
+protected header, empty unprotected header</td>
+</tr>
+<tr class="odd">
+<td>FF-17</td>
+<td>A yes for one purchase cannot be used for another</td>
+<td>Pass. same yes at a higher price: outside; for the real one: within;
+used twice: outside</td>
+</tr>
+<tr class="even">
+<td>FF-18</td>
+<td>Every rule in a mandate is enforced on its own</td>
+<td>Pass. class, producer, purpose, data, currency, ask-first and
+expiry: each stops an action by itself</td>
+</tr>
+</tbody>
+</table>
+<h3 id="attacks">Attacks</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>What it does</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AT-01</td>
+<td>Change any single byte of a signed entry</td>
+<td>Pass. 1614 altered entries, 0 accepted</td>
+</tr>
+<tr class="even">
+<td>AT-02</td>
+<td>Replay an entry</td>
+<td>Pass. action, terms, outcome and ticket: each works once</td>
+</tr>
+<tr class="odd">
+<td>AT-03</td>
+<td>Use a key its origin never published, or has retired</td>
+<td>Pass. key not published by its origin; key retired</td>
+</tr>
+<tr class="even">
+<td>AT-04</td>
+<td>Delete a key to disown an old answer</td>
+<td>Pass. the logged key sighting still proves who signed</td>
+</tr>
+<tr class="odd">
+<td>AT-05</td>
+<td>Show two people two different logs</td>
+<td>Pass. co-signer refuses: cosigner-a: log is not consistent with the
+last checkpoint</td>
+</tr>
+<tr class="even">
+<td>AT-06</td>
+<td>Sign as someone else: another agent, another producer</td>
+<td>Pass. signer is not the one the mandate names; signer is not the
+producer</td>
+</tr>
+<tr class="odd">
+<td>AT-07</td>
+<td>Offer another producer's work, or act on the wrong terms</td>
+<td>Pass. both marked outside the terms</td>
+</tr>
+<tr class="even">
+<td>AT-08</td>
+<td>Pay less than the price, or order zero units</td>
+<td>Pass. 1 instead of 1,000: refused; zero units for nothing:
+refused</td>
+</tr>
+<tr class="odd">
+<td>AT-09</td>
+<td>Negative, fractional or foreign amounts</td>
+<td>Pass. all outside; budget untouched</td>
+</tr>
+<tr class="even">
+<td>AT-10</td>
+<td>An agent no one answers for tries to commit money</td>
+<td>Pass. refused: autonomous not accepted; no one answerable; refused:
+no one answerable; accepted (only when the producer opts in)</td>
+</tr>
+<tr class="odd">
+<td>AT-11</td>
+<td>Alter the agent's web request after it is signed</td>
+<td>Pass. original passes; altered body, path, method, host, agent, or
+an expired one: all fail</td>
+</tr>
+<tr class="even">
+<td>AT-12</td>
+<td>A stranger's ticket, or a ticket for another action</td>
+<td>Pass. both refused</td>
+</tr>
+</tbody>
+</table>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>What it does</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PR-01</td>
+<td>Inclusion and consistency proofs, every log size to 64</td>
+<td>Pass. 2,080 inclusion and 2,080 consistency proofs hold; 4,160 false
+ones fail</td>
+</tr>
+<tr class="even">
+<td>PR-02</td>
+<td>The budget matches a separate count over 3,000 random steps</td>
+<td>Pass. 3,000 steps, 0 differences, never over the limit; 1,665
+actions correctly stopped</td>
+</tr>
+<tr class="odd">
+<td>PR-03</td>
+<td>Deleting the details leaves the log intact</td>
+<td>Pass. receipt still verifies; the amount cannot be guessed from its
+hash without the salt</td>
+</tr>
+</tbody>
+</table>
+<h3 id="outside-answers">Outside answers</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>What it does</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>KA-01</td>
+<td>COSE working group example eddsa-sig-01</td>
+<td>Pass. our COSE code verifies the group's published signature</td>
+</tr>
+<tr class="even">
+<td>KA-02</td>
+<td>RFC 9421 example B.2.6 (Ed25519)</td>
+<td>Pass. the RFC's published signature verifies</td>
+</tr>
+<tr class="odd">
+<td>KA-03</td>
+<td>RFC 8037 key thumbprint</td>
+<td>Pass. matches Appendix A.3</td>
+</tr>
+<tr class="even">
+<td>KA-04</td>
+<td>Certificate Transparency test tree (8 leaves)</td>
+<td>Pass. root hash matches the one Certificate Transparency code is
+tested with</td>
+</tr>
+</tbody>
+</table>
+<h3 id="over-http">Over HTTP</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>What it does</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NT-01</td>
+<td>A whole exchange against a live witness server</td>
+<td>Pass. 202, 204 while waiting, 200 with a valid receipt; bad input
+400, unknown 404, outage 503</td>
+</tr>
+<tr class="even">
+<td>NT-02</td>
+<td>Time to a ticket</td>
+<td>Pass. median 0.3 ms, 95th percentile 0.4 ms in one process, network
+excluded</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>
